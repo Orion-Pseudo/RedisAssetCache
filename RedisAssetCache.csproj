@@ -1,0 +1,57 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>RedisAssetCache</AssemblyName>
+    <RootNamespace>RedisAssetCache</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <Version>1.0.0</Version>
+    <Authors>RedisAssetCache Contributors</Authors>
+    <Description>Standalone MIT-licensed shared Redis L2 asset and baked-texture cache plugin for OpenSimulator 0.9.3+</Description>
+
+    <!-- Primary OpenSim DLL folder (override via -p:OpenSimLibDir=/path/to/opensim/bin) -->
+    <OpenSimLibDir Condition="'$(OpenSimLibDir)' == ''">$(MSBuildProjectDirectory)/refs</OpenSimLibDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="StackExchange.Redis" Version="2.8.16" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="OpenSim.Framework">
+      <HintPath>$(OpenSimLibDir)/OpenSim.Framework.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="OpenSim.Region.Framework">
+      <HintPath>$(OpenSimLibDir)/OpenSim.Region.Framework.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="OpenSim.Services.Interfaces">
+      <HintPath>$(OpenSimLibDir)/OpenSim.Services.Interfaces.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="OpenMetaverse">
+      <HintPath>$(OpenSimLibDir)/OpenMetaverse.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="OpenMetaverseTypes">
+      <HintPath>$(OpenSimLibDir)/OpenMetaverseTypes.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Mono.Addins">
+      <HintPath>$(OpenSimLibDir)/Mono.Addins.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Nini">
+      <HintPath>$(OpenSimLibDir)/Nini.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="log4net">
+      <HintPath>$(OpenSimLibDir)/log4net.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>

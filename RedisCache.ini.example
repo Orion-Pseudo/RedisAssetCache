@@ -1,0 +1,51 @@
+; ============================================================================
+; RedisAssetCache Configuration Example for OpenSimulator 0.9.3+
+; Copy the relevant sections into OpenSim.ini (or config-include/RedisCache.ini).
+; ============================================================================
+
+[Modules]
+    ; Activate RedisAssetCache instead of FlotsamAssetCache / CenomeMemoryAssetCache
+    AssetCaching = "RedisAssetCache"
+
+[AssetCache]
+    ;;
+    ;; Shared L2 Redis + optional L1 local memory asset cache (plus optional Redis Bakes)
+    ;;
+
+    ; StackExchange.Redis connection string (replace host & password for your Redis server)
+    RedisConnectionString = "127.0.0.1:6379,password=REPLACE_WITH_STRONG_PASSWORD,abortConnect=false,connectTimeout=1000,syncTimeout=1000"
+
+    ; Key prefixes in Redis (change if sharing one Redis instance across multiple grids)
+    KeyPrefix = "opensim:asset:"
+    NegativeKeyPrefix = "opensim:neg:"
+
+    ; How long (in hours) to keep permanent assets in Redis (168 = 7 days; 0 = let Redis allkeys-lru evict)
+    RedisTTLHours = 168
+
+    ; How long (in hours) to keep temporary/local assets (including baked avatar textures) in Redis
+    ; Ensures avatars and bots never turn all-white after L1 memory expires or on fresh viewer caches (default: 24)
+    RedisTempTTLHours = 24
+
+    ; Maximum single asset size in bytes stored in Redis (default: 64 MB)
+    MaxAssetSizeBytes = 67108864
+
+    ; Local L1 in-memory cache inside each simulator (0 ms hits for hot textures/meshes)
+    MemoryCacheEnabled = true
+    MemoryCacheTimeoutMinutes = 15
+    MemoryCacheMaxItems = 2048
+
+    ; Negative caching (prevents hammering ROBUST for missing/deleted UUIDs)
+    NegativeCacheEnabled = true
+    NegativeCacheTimeout = 120
+    NegativeCacheSliding = false
+    ShareNegativeInRedis = true
+
+    ; Optional: Store baked avatar textures in Redis (replaces ROBUST XBakes)
+    ; When enabled, comment out [XBakes] URL in GridCommon.ini / OpenSim.ini
+    RedisBakesEnabled = false
+    BakesKeyPrefix = "opensim:bakes:"
+    ; How long (in hours) to keep baked avatar textures in Redis (720 = 30 days; 0 = LRU only)
+    RedisBakesTTLHours = 720
+
+    ; Log level: 0 = Errors/Warnings only, 1 = Info, 2 = Debug (verbose)
+    LogLevel = 0

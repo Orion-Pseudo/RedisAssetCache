@@ -1,0 +1,13 @@
+bin/
+obj/
+dist/
+*.user
+*.suo
+*.tar.gz
+*.zip
+.vs/
+.vscode/
+.DS_Store
+Thumbs.db
+refs/*.dll
+RedisCache.ini
